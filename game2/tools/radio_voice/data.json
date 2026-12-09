@@ -1,0 +1,52 @@
+{
+ "PEN_WHY": {
+  "scPass": [
+   "sorpasso in regime di Safety Car",
+   "overtaking under the Safety Car"
+  ],
+  "vscPass": [
+   "sorpasso in regime di VSC",
+   "overtaking under VSC"
+  ],
+  "yelPass": [
+   "sorpasso in bandiera gialla",
+   "overtaking under yellow flags"
+  ],
+  "yelSpeed": [
+   "velocità eccessiva in doppia gialla",
+   "too fast under double yellow"
+  ],
+  "offPass": [
+   "vantaggio uscendo dai limiti di pista",
+   "gaining an advantage off the track"
+  ],
+  "limits": [
+   "limiti di pista ripetuti",
+   "repeated track limit violations"
+  ],
+  "contact": [
+   "contatto evitabile",
+   "avoidable contact"
+  ],
+  "blue": [
+   "bandiere blu ignorate",
+   "ignored blue flags"
+  ],
+  "pitSpeed": [
+   "eccesso di velocità in corsia box",
+   "speeding in the pit lane"
+  ],
+  "unsafe": [
+   "rilascio non sicuro dai box",
+   "unsafe release from the pits"
+  ],
+  "vscDelta": [
+   "delta VSC non rispettato",
+   "VSC delta not respected"
+  ],
+  "scSpeed": [
+   "velocità eccessiva dietro la Safety Car",
+   "too fast behind the Safety Car"
+  ]
+ }
+}

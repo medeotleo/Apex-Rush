@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a050a">
+<meta name="apple-mobile-web-app-title" content="Apex Rush">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Apex Rush - un mini gioco di corse F1 visto dall'alto, giocabile da browser su telefono e computer.">
+<title>Apex Rush — mini F1 dall'alto</title>
+<meta name="claude:search" content="Apex Rush è un mini gioco di corse in monoposto visto dall'alto, amatoriale e non ufficiale. Si sceglie auto e circuito, si regola il setup, si fa la qualifica e poi la gara con pit stop, gomme e Safety Car. Pixel art con menu 3D; comandi touch, tastiera e gamepad. Gioco di Formula 1 arcade, racing game top-down.">
+<link rel="preload" href="assets/fonts/Formula1-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/Formula1-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- pulsanti touch -->
+<div id="touch" class="touch hidden">
+  <!-- tasti metallici: frecce a chevron per sterzare, pedali (freno liscio a coste, gas forato) -->
+  <svg class="touch-defs" width="0" height="0" aria-hidden="true"><defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7fa"/><stop offset=".38" stop-color="#bcc0c9"/><stop offset=".7" stop-color="#8a8f9a"/><stop offset="1" stop-color="#d2d5dc"/></linearGradient>
+    <linearGradient id="metalDn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8de"/><stop offset=".5" stop-color="#8d929d"/><stop offset="1" stop-color="#6a6f7a"/></linearGradient>
+  </defs></svg>
+  <div class="pad left" id="steerPad">
+    <!-- slider di sterzo: barra con la manopola al centro (= ruote dritte); il dito la muove, lasciata libera torna al centro da sola -->
+    <div class="sl" id="steerSlider" role="slider" aria-label="Sterzo" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><i class="sl-bar"></i><i class="sl-mid"></i><i class="sl-knob" id="slKnob"></i></div>
+  </div>
+  <div class="pad right">
+    <button data-k="brake" class="pedal brake"><span data-i18n="brake">FRENO</span></button>
+    <button data-k="gas" class="pedal gas"><span data-i18n="gas">GAS</span></button>
+  </div>
+</div>
+
+<!-- plancia vettura (sys.js): sopra il tachimetro, carburante/batteria · comandi BOX, OT, modalità motore · freni/ala -->
+<div id="sysHud" class="syshud hidden" aria-label="Sistemi vettura">
+  <!-- comandi: sotto il tachimetro, un'unica barra compatta -->
+  <div class="ctl" id="ctl" role="group" aria-label="Comandi vettura">
+    <button id="btnBox" class="boxbtn boxoff" type="button" aria-label="Box" title="BOX (B)"><span data-i18n="boxBtn">BOX</span></button>
+    <button id="otBtn" type="button" aria-label="Overtake"><span>OT</span><small id="otSub"></small><kbd>O</kbd></button>
+    <div class="seg3" id="engSeg" role="group" aria-label="Motore"><button type="button" data-m="save"><i>RIS</i><u>RISPARMIA</u></button><button type="button" data-m="std"><i>STD</i><u>STANDARD</u></button><button type="button" data-m="push"><i>SPI</i><u>SPINGI</u></button></div>
+  </div>
+  <!-- informazioni vettura: fascia separata a filo del bordo inferiore -->
+  <div class="info" id="sysInfo" role="group" aria-label="Informazioni vettura">
+    <div class="ic f"><div class="sl"><b id="lblFuel">CARB</b><span id="fuelVal">—</span><small id="fuelU">kg</small><em id="fuelMar"></em></div><div class="bar"><i id="fuelBar"></i></div></div>
+    <div class="ic b"><div class="sl"><b id="lblBat">BAT</b><span id="batVal">—</span></div><div class="bar"><i id="batBar"></i><u></u></div></div>
+    <div class="ic k"><div class="sl"><b id="lblBrk">FRENI</b><span id="brkF">—</span><span id="brkR">—</span></div><div class="bar2"><div class="bar"><i id="brkFB"></i></div><div class="bar"><i id="brkRB"></i></div></div></div>
+    <div class="ic w"><div class="sl"><b id="lblWing">ALA</b><span id="wingVal">OK</span><em id="stVal"></em></div><div class="bar"><i id="wingBar"></i></div></div>
+  </div>
+</div>
+
+<!-- TS (Time Slower): a destra del contamarce, rallenta tutto il tempo di gioco a x0.2 (tocco = attiva/disattiva) -->
+<button id="tsBtn" class="tsbtn hidden" type="button" aria-label="Time Slower" aria-pressed="false" title="TS · Time Slower ×0.2 (T)"><span>TS</span><small>×0.2</small></button>
+
+<!-- mappa: toccandola si aprono insieme la mappa grande e il pannello opzioni (pausa) -->
+<button id="mapBtn" class="mapbtn hidden" type="button" aria-label="Mappa e opzioni" title="Mappa e opzioni (P)"></button>
+
+<div class="topbtns">
+  <button id="btnSettings" class="icon hidden" aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01A1.7 1.7 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03z"/></svg></button>
+</div>
+
+<!-- MENU PRINCIPALE (stile F1): HOME · F1 CHAMPIONSHIP · PROVA LIBERA · BOX -->
+<section id="menu" class="overlay fm">
+  <header class="fm-top">
+    <nav class="fm-tabs" id="fmTabs" role="tablist">
+      <button class="fm-tab on" data-tab="home" role="tab" aria-selected="true">HOME</button>
+      <button class="fm-tab" data-tab="champ" role="tab" aria-selected="false">F1 CHAMPIONSHIP</button>
+      <button class="fm-tab" data-tab="free" role="tab" aria-selected="false">FREE PRACTICE</button>
+      <button class="fm-tab" data-tab="garage" role="tab" aria-selected="false">BOX</button>
+    </nav>
+  </header>
+
+  <main class="fm-body">
+    <!-- HOME: la macchina scelta, in 3D, al centro -->
+    <div id="tabHome" class="fm-page home">
+      <canvas id="home3d" aria-label="Auto 3D"></canvas>
+      <img id="homeFlat" alt="">
+      <!-- sotto l'auto al centro della giostra: tasto RACE (compare solo a giostra ferma) e nome della scuderia -->
+      <div class="home-ui">
+        <button id="raceBtn" class="home-race" tabindex="-1" data-i18n="race">RACE</button>
+        <div class="home-name"><b id="homeName"></b><span id="homeNum"></span></div>
+      </div>
+      <!-- pilota in piedi con il casco ai piedi: è l'immagine assets/driver.png (PNG con sfondo trasparente, sostituibile) -->
+      <div class="home-driver" id="homeDriver">
+        <img id="driverImg" src="assets/driver.png" alt="">
+      </div>
+    </div>
+
+    <!-- F1 CHAMPIONSHIP: a inizio stagione si sceglie la scuderia; poi il calendario dei round -->
+    <div id="tabChamp" class="fm-page champ hidden">
+      <div class="cp-pick hidden" id="cpPick">
+        <div class="cp-title"><b data-i18n="cpPickT">SCEGLI LA TUA SCUDERIA</b><small data-i18n="cpPickS">Guiderai la sua macchina per tutta la stagione</small></div>
+        <div class="tm-grid" id="cpGrid"></div>
+        <div class="cp-bar"><span class="cp-sel" id="cpSel"></span><button id="cpStart" class="cp-go" type="button" data-i18n="cpStart">INIZIA STAGIONE</button></div>
+      </div>
+      <div class="cp-season hidden" id="cpSeason">
+        <div class="opts-host" id="optsHostChamp">
+          <div class="opts" id="opts">
+            <div class="row o-len">
+              <label data-i18n="laps">Durata gara</label>
+              <div class="seg" id="segLen">
+                <button data-v="0"><span data-i18n="len5">5 giri</span><small></small></button>
+                <button data-v="1" class="on"><span data-i18n="lenHalf">Mezza gara</span><small></small></button>
+                <button data-v="2"><span data-i18n="lenFull">Gara completa</span><small></small></button>
+              </div>
+            </div>
+            <div class="row o-diff">
+              <label data-i18n="diff">Difficoltà</label>
+              <div class="seg" id="segDiff">
+                <button data-v="0" data-i18n="easy">Facile</button>
+                <button data-v="1" data-i18n="normal">Normale</button>
+                <button data-v="2" data-i18n="pro">Pro</button>
+                <button data-v="3" class="on" data-i18n="extreme">Estrema</button>
+                <button data-v="4" data-i18n="bro">BRO?</button>
+              </div>
+            </div>
+            <div class="row o-auto touchonly">
+              <label data-i18n="autogas">Gas automatico</label>
+              <div class="seg" id="segAuto">
+                <button data-v="1" data-i18n="yes">Sì</button>
+                <button data-v="0" class="on" data-i18n="no">No</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cp-fin hidden" id="cpFin"></div>
+        <div class="carwrap">
+          <button class="nav prev" id="navPrev" aria-label="Round precedente">‹</button>
+          <div class="carousel" id="carousel"></div>
+          <button class="nav next" id="navNext" aria-label="Round successivo">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROVA LIBERA: gara di prova o giro libero, con qualsiasi scuderia e circuito; non tocca il campionato -->
+    <div id="tabFree" class="fm-page free hidden">
+      <div class="fr-top">
+        <div class="seg fr-mode" id="segFreeMode">
+          <button data-v="race" class="on" data-i18n="frRace">GARA DI PROVA</button>
+          <button data-v="lap" data-i18n="frLap">GIRO LIBERO</button>
+        </div>
+        <div class="tm-chips" id="frChips" role="listbox" aria-label="Scuderia"></div>
+      </div>
+      <div class="opts-host" id="optsHostFree"></div>
+      <div class="carwrap fr-wrap">
+        <button class="nav prev" id="navPrevF" aria-label="Pista precedente">‹</button>
+        <div class="carousel" id="carouselF"></div>
+        <button class="nav next" id="navNextF" aria-label="Pista successiva">›</button>
+      </div>
+    </div>
+
+    <!-- BOX: setup della monoposto (garage.js) -->
+    <div id="tabGarage" class="fm-page garage hidden" aria-label="BOX"></div>
+  </main>
+
+  <footer class="fm-bottom">
+    <button class="fm-hint" id="hStand" type="button"><i>X</i><span>CLASSIFICA</span></button>
+    <span class="fm-ctx" id="fmCtx"></span>
+    <button class="fm-go hidden" id="fmGo" type="button">RACE</button>
+  </footer>
+</section>
+
+<!-- PRE-GARA: riepilogo prima del via. RACE resta bloccato finché il setup non è confermato nel BOX -->
+<section id="prerace" class="overlay hidden">
+  <div class="pr">
+    <div class="pr-head">
+      <div><small id="prSess"></small><h2 id="prGp"></h2><span id="prCirc"></span></div>
+      <button id="prBack" class="sx" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="pr-body">
+      <div class="pp pp-trk"><div id="prSvg"></div><dl class="pp-kv" id="prKv"></dl></div>
+      <div class="pp pp-wx" id="prWx"></div>
+      <div class="pp pp-car" id="prCar"></div>
+    </div>
+    <p class="pr-msg" id="prMsg"></p>
+    <div class="pr-btns"><button id="prGarage" class="pb" type="button">BOX</button><button id="prRace" class="pb race" type="button">RACE</button></div>
+  </div>
+</section>
+
+<!-- TELEMETRIA a fine gara (giro per giro) -->
+<section id="tele" class="overlay hidden">
+  <div class="panel spanel tpanel">
+    <div class="shead"><h2 id="tTitle">TELEMETRIA</h2><div class="ssub" id="tSub"></div><button id="tClose" class="sx" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="sbody tbody" id="tBody"></div>
+  </div>
+</section>
+
+<!-- PAUSA -->
+<section id="pause" class="overlay hidden">
+  <div class="panel pausep">
+    <div class="pmap">
+      <canvas id="pmapCv" aria-label="Mappa del circuito"></canvas>
+      <div class="pmapcap" id="pmapCap"></div>
+    </div>
+    <div class="popts">
+      <h2 data-i18n="pause">PAUSA</h2>
+      <button id="btnResume" class="big" data-i18n="resume">Riprendi</button>
+      <div id="qAbortRow" class="hidden"><button id="btnQAbort" class="ghost">Annulla il giro</button></div>
+      <button id="btnQuit" class="ghost" data-i18n="menu">Menu</button>
+    </div>
+  </div>
+</section>
+
+<!-- FINE GARA PER RITIRO (scoppio gomma): i pulsanti compaiono a fine regia -->
+<div id="goBtns" class="gobtns hidden">
+  <button id="btnGoAgain" data-i18n="again">Rigioca</button>
+  <button id="btnGoStand" type="button">Classifica</button>
+  <button id="btnGoMenu" data-i18n="menu">Menu</button>
+  <div id="goChamp" class="gochamp"></div>
+</div>
+
+<!-- RISULTATI -->
+<section id="results" class="overlay hidden">
+  <div class="panel">
+    <h2 data-i18n="result">RISULTATI</h2>
+    <div id="resBody"></div>
+    <div class="rside">
+    <div id="resChamp"></div>
+    <p class="best" id="resNote"></p>
+    <button id="btnAgain" class="big" data-i18n="again">Rigioca</button>
+    <button id="btnStand" class="ghost" type="button">Classifica campionato</button>
+    <button id="btnTele" class="ghost" type="button">Telemetria</button>
+    <button id="btnMenu" class="ghost" data-i18n="menu">Menu</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUALIFICHE: giro lanciato, mescola, tentativi e tempi (gestito da game.js) -->
+<section id="qual" class="overlay hidden">
+  <div class="panel qpanel">
+    <div class="qhead"><h2 id="qTitle">QUALIFICHE</h2><div class="qsub" id="qSub"></div></div>
+    <div class="qbody">
+      <div class="qside">
+        <div class="qlbl" id="qCmpLbl"></div>
+        <div class="qcmps" id="qCmps"></div>
+        <div class="qinfo" id="qInfo"></div>
+        <button id="qGo" class="big" type="button"></button>
+        <button id="qAuto" class="ghost" type="button"></button>
+        <button id="qRace" class="ghost qrace" type="button"></button>
+        <button id="qExit" class="ghost qexit" type="button"></button>
+      </div>
+      <div class="qtower" id="qTower"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSIFICHE: piloti, costruttori e gare del campionato (champ.js + game.js) -->
+<section id="standings" class="overlay hidden">
+  <div class="panel spanel">
+    <div class="shead"><h2 id="sTitle">CAMPIONATO</h2><div class="ssub" id="sSub"></div><button id="sClose" class="sx" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <div class="seg stabs" id="sTabs"></div>
+    <div class="sbody" id="sBody"></div>
+    <button id="sNew" class="ghost snew" type="button"></button>
+  </div>
+</section>
+
+<!-- IMPOSTAZIONI (ingranaggio in alto a destra nel menu) -->
+<section id="settings" class="overlay hidden">
+  <div class="panel small">
+    <h2 data-i18n="settings">Impostazioni</h2>
+    <div class="row"><label data-i18n="audioLbl">Audio</label>
+      <div class="seg" id="segAudio"><button data-v="1" class="on" data-i18n="audioOn">Attivo</button><button data-v="0" data-i18n="audioOff">Disattivo</button></div></div>
+    <div class="row"><label for="rngNear" data-i18n="nearLbl">Motori delle altre auto</label>
+      <div class="slide"><input type="range" id="rngNear" min="0" max="10" step="1" value="5"><output id="outNear">5</output></div></div>
+    <p class="cftext" data-i18n="nearInfo"></p>
+    <div class="row"><label data-i18n="musicLbl">Musica nei menu</label>
+      <div class="seg" id="segMusic"><button data-v="1" class="on" data-i18n="yes">Sì</button><button data-v="0" data-i18n="no">No</button></div></div>
+    <div class="row"><label data-i18n="shakeLbl">Tremolio sui cordoli</label>
+      <div class="seg" id="segShake"><button data-v="1" class="on" data-i18n="yes">Sì</button><button data-v="0" data-i18n="no">No</button></div></div>
+    <div class="row"><label data-i18n="radioLbl">Radio</label>
+      <div class="seg" id="segRadio"><button data-v="1" class="on" data-i18n="yes">Sì</button><button data-v="0" data-i18n="no">No</button></div></div>
+    <div class="row"><label data-i18n="assistLbl">Assistenza SC / VSC / gialle</label>
+      <div class="seg" id="segAssist"><button data-v="1" class="on" data-i18n="yes">Sì</button><button data-v="0" data-i18n="no">No</button></div></div>
+    <p class="cftext" data-i18n="assistInfo"></p>
+    <p class="cftext" data-i18n="radioInfo"></p>
+    <p class="cftext" data-i18n="resetInfo"></p>
+    <button id="btnReset" class="big" data-i18n="resetBtn">Azzera tutti i progressi</button>
+    <button id="stClose" class="ghost" data-i18n="closeSt">Chiudi</button>
+  </div>
+</section>
+
+<!-- CONFERMA -->
+<section id="confirm" class="overlay hidden">
+  <div class="panel small">
+    <h2 id="cfTitle"></h2>
+    <p id="cfText" class="cftext"></p>
+    <button id="cfOk" class="big"></button>
+    <button id="cfNo" class="ghost" data-i18n="cancel">Annulla</button>
+  </div>
+</section>
+<!-- scelta della mescola: gomme di partenza (semaforo) e gomme per la sosta -->
+<div id="pitPick" class="pitpick hidden" role="group" aria-label="Mescola">
+  <div class="pp-head"><div class="pp-title" id="ppTitle"></div><button id="ppWing" class="pp-x pp-wing hidden" type="button"></button><button id="ppCancel" class="pp-x hidden" type="button" aria-label="Annulla sosta"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+  <div class="pp-info hidden" id="ppInfo"></div>
+  <div class="pp-chips" id="ppChips"></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="tracks.js"></script>
+<script src="teams.js"></script>
+<script src="tyres.js"></script>
+<script src="sys.js"></script>
+<script src="phys.js"></script>
+<script src="setup.js"></script>
+<script src="garage.js"></script>
+<script src="champ.js"></script>
+<script src="strat.js"></script>
+<script src="pit.js"></script>
+<script src="pitfx.js"></script>
+<script src="incident.js"></script>
+<script src="crash.js"></script>
+<script src="engine.js"></script>
+<script src="music.js"></script>
+<script src="radio.js"></script>
+<script src="three.min.js"></script>
+<script src="home3d.js"></script>
+<script src="game.js"></script>
+
+<script>
+// Registrazione PWA: il service worker scarica i file locali per l'uso offline.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.error('[Apex Rush] Service worker:', err));
+  });
+}
+</script>
+</body>
+</html>

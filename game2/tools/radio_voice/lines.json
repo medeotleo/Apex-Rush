@@ -1,0 +1,564 @@
+{
+ "it": {
+  "pitNow": [
+   "Box, box! Gomme al {w} per cento. Se fermiamo adesso usciamo in posizione {p}.",
+   "Box, box! Dobbiamo cambiare le gomme.",
+   "Box, box! Le gomme stanno perdendo prestazione. Rientra ai box al prossimo giro.",
+   "Box, box, box! Il passo sta calando troppo. Rientra al prossimo giro."
+  ],
+  "wear": [
+   "Le gomme sono al {w} per cento, restano circa {nl}. Gestiscile, prepariamo la sosta.",
+   "Occhio al consumo: {w} per cento, circa {nl} di vita."
+  ],
+  "hot": [
+   "Attenzione, le gomme sono troppo calde. Alleggerisci in frenata e in uscita di curva.",
+   "Stai surriscaldando le gomme. Gestisci la temperatura."
+  ],
+  "hotCrit": [
+   "Temperature critiche sulle gomme! Rallenta, o rischiamo il cedimento."
+  ],
+  "cold": [
+   "Le gomme sono fredde. Spingi di più per portarle in temperatura.",
+   "Gomme ancora fredde, serve più ritmo per scaldarle."
+  ],
+  "grip": [
+   "Stai perdendo molto grip. Valuta di rientrare ai box.",
+   "Il grip sta calando, pensiamo alla sosta."
+  ],
+  "wheelHot": [
+   "Attenzione, vediamo temperature anomale sulla gomma {wheel}."
+  ],
+  "damage": [
+   "Abbiamo una gomma danneggiata. Cerca di tenere la macchina sotto controllo."
+  ],
+  "puncture": [
+   "Attenzione! Abbiamo una foratura. Stiamo perdendo pressione."
+  ],
+  "retire": [
+   "La macchina non è più in condizioni di proseguire. Dobbiamo ritirarci."
+  ],
+  "pitConfirm": [
+   "Ricevuto. Rientriamo al prossimo giro, ti montiamo la mescola {cmp}.",
+   "Ok, strategia confermata: box al prossimo giro, mescola {cmp}."
+  ],
+  "pitCancel": [
+   "Ricevuto, restiamo fuori. Strategia cambiata."
+  ],
+  "pitEnter": [
+   "Limitatore inserito. Fermati nel tuo box."
+  ],
+  "pitMissed": [
+   "Troppo veloce, non facciamo in tempo. Box al prossimo giro."
+  ],
+  "pitDone": [
+   "Mescola {cmp} montata. Via libera, via libera! Spingi!",
+   "Pit stop completato, mescola {cmp}. Via libera, spingi!"
+  ],
+  "lastLap": [
+   "Ultimo giro, niente sosta. Porta a casa la gara."
+  ],
+  "rule": [
+   "Ricorda, devi usare due mescole diverse prima del traguardo."
+  ],
+  "scOn": [
+   "Safety car, safety car! Rallenta e resta dietro la safety car, niente sorpassi.",
+   "Safety car in pista. Velocità controllata, colonna ordinata, nessun sorpasso."
+  ],
+  "scBox": [
+   "Safety car: fermarsi adesso costa molto meno. Se vuoi, box ora, mescola {cmp}.",
+   "La sosta sotto safety car è conveniente, circa {gain} secondi in meno. Box, mescola {cmp}."
+  ],
+  "scIn": [
+   "La safety car rientra ai box. Ripartenza al traguardo, resta in colonna fino alla linea.",
+   "Safety car in questo giro. Niente sorpassi fino al traguardo, poi si riparte."
+  ],
+  "scGreen": [
+   "Verde, verde, verde! Si riparte, spingi!",
+   "Via libera, si corre! Attacca."
+  ],
+  "vscOn": [
+   "Virtual safety car. Tieni il delta positivo, i distacchi restano questi.",
+   "Virtual safety car, virtual safety car. Controlla il delta e non scendere sotto il tempo minimo."
+  ],
+  "vscEnd": [
+   "Virtual safety car in terminazione. Tra poco si riparte, preparati."
+  ],
+  "vscGreen": [
+   "Virtual safety car finita. Via libera, spingi!"
+  ],
+  "vscDelta": [
+   "Attenzione, delta negativo! Rallenta, rischiamo la penalità."
+  ],
+  "scSpeed": [
+   "Sei troppo veloce per la safety car. Rallenta, rischi una penalità."
+  ],
+  "yellow": [
+   "Bandiera gialla nel settore {sec}. Niente sorpassi, rallenta.",
+   "Gialla nel settore {sec}, occhio al pericolo a bordo pista."
+  ],
+  "yellow2": [
+   "Doppia gialla nel settore {sec}! Rallenta molto, sii pronto a fermarti.",
+   "Doppia gialla, doppia gialla! Auto ferma in pista nel settore {sec}."
+  ],
+  "yellowClear": [
+   "Gialla rimossa, pista libera. Torna a spingere."
+  ],
+  "penalty": [
+   "Penalità di {s} secondi. {why}. La puoi scontare ai box oppure sarà aggiunta al tempo.",
+   "Ti hanno dato {s} secondi di penalità: {why}."
+  ],
+  "penServe": [
+   "Scontiamo la penalità: resta fermo {s} secondi, poi montiamo le gomme."
+  ],
+  "penServed": [
+   "Penalità scontata. Via libera, spingi!"
+  ],
+  "trackLimits": [
+   "Limiti di pista, avviso {n} di 3. Giro cancellato, attento.",
+   "Sei fuori dai limiti, avviso {n}. Alla terza sono cinque secondi."
+  ],
+  "blue": [
+   "Bandiera blu: {who} ti sta doppiando. Lascia passare.",
+   "Blu, blu! Arriva {who}, fatti da parte."
+  ],
+  "blueIgn": [
+   "Hai ignorato la bandiera blu. Segnalazione {n} di 3, lascia passare!"
+  ],
+  "fuelLow": [
+   "Carburante giusto: margine {m} giri. Tieni standard o risparmia, niente spinte.",
+   "Attenzione al carburante, il margine è di {m} giri. Gestisci."
+  ],
+  "fuelCrit": [
+   "Così non arrivi al traguardo. Devi consumare il {p} per cento in meno: modalità risparmio.",
+   "Carburante insufficiente. Risparmio subito, il {p} per cento in meno."
+  ],
+  "fuelEmpty": [
+   "Serbatoio vuoto! Non c'è più potenza, porta la macchina al traguardo."
+  ],
+  "batLow": [
+   "Batteria scarica al {p} per cento. Frena forte e solleva per ricaricare.",
+   "Batteria quasi a zero: niente overtake finché non si ricarica."
+  ],
+  "otReady": [
+   "{who} è a {gap} secondi. Overtake disponibile, batteria al {p} per cento.",
+   "Hai {who} davanti a {gap} secondi: puoi usare l'overtake."
+  ],
+  "otOn": [
+   "Overtake attivo! Sfrutta l'energia extra.",
+   "Overtake inserito, vai!"
+  ],
+  "otEnd": [
+   "Overtake finito. {r} Batteria al {p} per cento."
+  ],
+  "modePush": [
+   "Ricevuto, modalità spingi. Occhio a consumi e gomme.",
+   "Spingi inserito, più potenza."
+  ],
+  "modeStd": [
+   "Ricevuto, modalità standard.",
+   "Motore in standard."
+  ],
+  "modeSave": [
+   "Ricevuto, modalità risparmio.",
+   "Risparmio inserito: meno consumo, più ricarica."
+  ],
+  "brakeHot": [
+   "Freni troppo caldi, {t} gradi. Frena prima e usa il freno motore.",
+   "Attenzione ai freni, {t} gradi: rischio fading."
+  ],
+  "brakeCold": [
+   "Freni freddi: frena un po' prima finché non si scaldano."
+  ],
+  "puHot": [
+   "La power unit è troppo calda, {t} gradi: stiamo riducendo la potenza. Alza il piede.",
+   "Temperature motore alte, {t} gradi. Passa a risparmio."
+  ],
+  "lockF": [
+   "Bloccaggio all'anteriore! Il brake bias è troppo avanti.",
+   "Hai bloccato le anteriori. Sposta il bias indietro."
+  ],
+  "lockR": [
+   "Il posteriore si è bloccato! Sposta il brake bias in avanti.",
+   "Coda instabile in frenata: bias più avanti."
+  ],
+  "wingHit": [
+   "Contatto! Ala danneggiata al {p} per cento: meno carico davanti.",
+   "Hai danneggiato l'ala, {p} per cento. Sottosterzo in arrivo."
+  ],
+  "wingBig": [
+   "Ala molto danneggiata, {p} per cento. Conviene fermarsi: box e cambio ala.",
+   "Danno serio all'ala, il {p} per cento. Box per cambiarla."
+  ],
+  "wingBox": [
+   "L'ala è danneggiata al {p} per cento: perdi carico in curva. Box, cambio ala.",
+   "Cambiamo l'ala? Danno al {p} per cento, perdi tempo ogni giro."
+  ],
+  "rivalPit": [
+   "{rn} è entrato ai box e monta la {c}. Se rientriamo adesso, usciamo in posizione {p}.",
+   "{rn} ai box con gomme {c}. Fermandoci ora rientreremmo in posizione {p}."
+  ],
+  "underOk": [
+   "Siamo a {g} secondi da {rn}. Se rientriamo adesso, con le gomme nuove li battiamo di circa {m} secondi. Valuta l'undercut.",
+   "Undercut possibile su {rn}: con gomme nuove abbiamo circa {m} secondi di passo in più. Box quando vuoi, rientriamo in posizione {p}.",
+   "Con gomme nuove andiamo più forte di {rn}: fermandoci ora li superiamo con {m} secondi di margine."
+  ],
+  "overOk": [
+   "Le nostre gomme reggono ancora. Restando fuori {kl} superiamo {rn} di circa {m} secondi dopo la sosta.",
+   "Overcut possibile: {rn} ha già fermato, noi allunghiamo per {kl} e guadagniamo {m} secondi."
+  ],
+  "threatU": [
+   "{rn} è a {g} secondi e può provare l'undercut: con gomme nuove guadagna circa {x} secondi a giro. Teniamoci pronti a coprire.",
+   "Attenzione a {rn}, a {g} secondi: se rientra prima di noi rischia di passarci. Se si ferma, copriamo."
+  ],
+  "coverNow": [
+   "{rn} ha fermato! Box adesso, usciamo ancora davanti a lui, a {g} secondi.",
+   "Box, box! Copriamo {rn}: se aspettiamo un altro giro ci passa."
+  ],
+  "winOpen": [
+   "Finestra di sosta aperta: tra {a} e {b} giri, il momento migliore fra {n}. Un giro in più costa circa {x} secondi.",
+   "La finestra per i box è aperta. Ideale entro {n} giri: ogni giro in più ci costa circa {x} secondi."
+  ],
+  "closing": [
+   "{rn} è in rimonta: recupera {x} secondi a giro, ora è a {g} secondi. Contatto fra circa {nl}.",
+   "Dietro di noi {rn} ha più passo, {x} secondi a giro. È a {g} secondi.",
+   "Occhio a {rn}: ci riprende di {x} secondi a giro, distacco {g} secondi."
+  ],
+  "chasing": [
+   "Stiamo recuperando su {rn}: {x} secondi a giro, distacco {g} secondi.",
+   "Buon ritmo, {rn} è a {g} secondi e lo riprendiamo di {x} secondi a giro."
+  ],
+  "gapAhead": [
+   "Davanti a noi {rn}, distacco {g} secondi.",
+   "{rn} è a {g} secondi davanti.",
+   "Distacco da {rn} davanti: {g} secondi."
+  ],
+  "gapBehind": [
+   "Dietro di noi {rn}, {g} secondi.",
+   "{rn} è a {g} secondi dietro.",
+   "Distacco da {rn} dietro: {g} secondi."
+  ],
+  "qGo": [
+   "Giro lanciato. Gomme {cmp} in temperatura, pista libera. Spingi!",
+   "Via con il giro buono. Le gomme sono pronte, tutto per questo giro.",
+   "Pista libera, gomme {cmp} a posto. Dai, tutto quello che hai."
+  ],
+  "qSecUp": [
+   "Settore {n}, avanti di {w} {rf}.",
+   "Settore {n} positivo, {w} {rf}.",
+   "Sei davanti nel settore {n}: {w} {rf}."
+  ],
+  "qSecDn": [
+   "Settore {n}, indietro di {w} {rf}.",
+   "Settore {n} in ritardo, {w} {rf}. Recupera dove puoi.",
+   "Perdiamo {w} nel settore {n} {rf}."
+  ],
+  "qLap": [
+   "Tempo {ts}. Sei {p}º provvisorio, a {g} secondi dalla pole.",
+   "Giro chiuso in {ts}. Per ora sei {p}º, {g} dalla pole."
+  ],
+  "qPole": [
+   "Pole provvisoria! {ts}, {g} secondi su {rn}. Bravissimo.",
+   "Sei primo! {ts}, vantaggio di {g} secondi su {rn}."
+  ],
+  "qBad": [
+   "Tempo cancellato, hai superato i limiti di pista.",
+   "Giro cancellato per i limiti di pista. Peccato."
+  ],
+  "qNone": [
+   "Nessun tempo valido: se non riprovi partiamo ultimi."
+  ],
+  "gridPole": [
+   "Partiamo dalla pole position. Concentrati sulla partenza.",
+   "Pole position! Prima fila, ora conta la partenza."
+  ],
+  "gridPos": [
+   "Partiamo in posizione {p}. Davanti a noi {rn}, dietro {rb}.",
+   "Griglia: {p}º posto. Davanti {rn}, dietro {rb}."
+  ],
+  "wingDone": [
+   "Ala nuova montata. Carico ripristinato, via!",
+   "Ala sostituita, sei a posto."
+  ]
+ },
+ "en": {
+  "pitNow": [
+   "Box, box! Tyres at {w} percent. If we stop now we rejoin in position {p}.",
+   "Box, box! We need to change the tires.",
+   "Box, box! The tyres are losing performance. Box this lap.",
+   "Box, box, box! Pace is dropping too much. Come in next lap."
+  ],
+  "wear": [
+   "Tyres are at {w} percent, about {nl} left. Manage them, we prepare the stop.",
+   "Watch the wear: {w} percent, roughly {nl} of life."
+  ],
+  "hot": [
+   "Careful, tyres are too hot. Ease off on the brakes and corner exits.",
+   "You are overheating the tyres. Manage the temperature."
+  ],
+  "hotCrit": [
+   "Critical tyre temperatures! Slow down or we risk a failure."
+  ],
+  "cold": [
+   "Tyres are cold. Push harder to bring them up to temperature.",
+   "Still cold, we need more pace to warm them."
+  ],
+  "grip": [
+   "You are losing a lot of grip. Consider boxing.",
+   "Grip is dropping, let us think about the stop."
+  ],
+  "wheelHot": [
+   "Warning, we're seeing abnormal temperatures on the {wheel}."
+  ],
+  "damage": [
+   "We've got a damaged tire. Try to keep the car under control."
+  ],
+  "puncture": [
+   "Warning! We've got a puncture. We're losing pressure."
+  ],
+  "retire": [
+   "The car is no longer in a condition to continue. We need to retire."
+  ],
+  "pitConfirm": [
+   "Copy. Box next lap, we will put the {cmp} tyres on.",
+   "Okay, strategy confirmed: box next lap, {cmp} tyres."
+  ],
+  "pitCancel": [
+   "Copy, we stay out. Strategy changed."
+  ],
+  "pitEnter": [
+   "Limiter on. Stop at your box."
+  ],
+  "pitMissed": [
+   "Too fast, we cannot make it. Box next lap."
+  ],
+  "pitDone": [
+   "{cmp} tyres on. Clear, clear! Push!",
+   "Pit stop complete, {cmp} tyres. Go, go, push!"
+  ],
+  "lastLap": [
+   "Final lap, no stop. Bring it home."
+  ],
+  "rule": [
+   "Remember, you must use two different compounds before the finish."
+  ],
+  "scOn": [
+   "Safety car, safety car! Slow down and stay behind it, no overtaking.",
+   "Safety car deployed. Controlled speed, stay in line, no overtaking."
+  ],
+  "scBox": [
+   "Safety car: stopping now costs far less. If you want, box now, {cmp} tyres.",
+   "A stop under the safety car is cheap, about {gain} seconds less. Box, {cmp} tyres."
+  ],
+  "scIn": [
+   "Safety car is coming in. Restart at the line, stay in formation until then.",
+   "Safety car in this lap. No overtaking until the line, then we go."
+  ],
+  "scGreen": [
+   "Green, green, green! We are racing, push!",
+   "Go, go! Racing again, attack."
+  ],
+  "vscOn": [
+   "Virtual safety car. Keep the delta positive, gaps stay as they are.",
+   "Virtual safety car, virtual safety car. Watch the delta and stay above the minimum time."
+  ],
+  "vscEnd": [
+   "Virtual safety car ending. We restart soon, get ready."
+  ],
+  "vscGreen": [
+   "Virtual safety car is over. Green, push!"
+  ],
+  "vscDelta": [
+   "Careful, negative delta! Slow down or we risk a penalty."
+  ],
+  "scSpeed": [
+   "You are too fast for the safety car. Slow down, you risk a penalty."
+  ],
+  "yellow": [
+   "Yellow flag in sector {sec}. No overtaking, slow down.",
+   "Yellow in sector {sec}, watch the hazard beside the track."
+  ],
+  "yellow2": [
+   "Double yellow in sector {sec}! Slow right down, be ready to stop.",
+   "Double yellow, double yellow! Car stopped on track in sector {sec}."
+  ],
+  "yellowClear": [
+   "Yellow cleared, track is clear. Back to full pace."
+  ],
+  "penalty": [
+   "{s} second penalty. {why}. You can serve it in the pits or it is added to your time.",
+   "They gave you a {s} second penalty: {why}."
+  ],
+  "penServe": [
+   "Serving the penalty: stay still for {s} seconds, then we change the tyres."
+  ],
+  "penServed": [
+   "Penalty served. Go, go, push!"
+  ],
+  "trackLimits": [
+   "Track limits, warning {n} of 3. Lap deleted, careful.",
+   "You are outside the limits, warning {n}. A third one is five seconds."
+  ],
+  "blue": [
+   "Blue flag: {who} is lapping you. Let them through.",
+   "Blue, blue! {who} is coming, move over."
+  ],
+  "blueIgn": [
+   "You ignored the blue flag. Warning {n} of 3, let them through!"
+  ],
+  "fuelLow": [
+   "Fuel is tight: margin {m} laps. Stay on standard or save, no pushing.",
+   "Watch the fuel, the margin is {m} laps. Manage it."
+  ],
+  "fuelCrit": [
+   "You will not make the finish. Use {p} percent less: save mode.",
+   "Not enough fuel. Save now, {p} percent less."
+  ],
+  "fuelEmpty": [
+   "Tank empty! No power left, nurse it to the finish."
+  ],
+  "batLow": [
+   "Battery low at {p} percent. Brake hard and lift to recharge.",
+   "Battery nearly flat: no overtake until it recharges."
+  ],
+  "otReady": [
+   "{who} is {gap} seconds ahead. Overtake available, battery {p} percent.",
+   "You have {who} {gap} seconds ahead: overtake is yours to use."
+  ],
+  "otOn": [
+   "Overtake on! Use the extra energy.",
+   "Overtake engaged, go!"
+  ],
+  "otEnd": [
+   "Overtake over. {r} Battery at {p} percent."
+  ],
+  "modePush": [
+   "Copy, push mode. Mind the fuel and tyres.",
+   "Push engaged, more power."
+  ],
+  "modeStd": [
+   "Copy, standard mode.",
+   "Engine on standard."
+  ],
+  "modeSave": [
+   "Copy, save mode.",
+   "Save engaged: less fuel, more recharge."
+  ],
+  "brakeHot": [
+   "Brakes too hot, {t} degrees. Brake earlier and use engine braking.",
+   "Watch the brakes, {t} degrees: fade risk."
+  ],
+  "brakeCold": [
+   "Cold brakes: brake a little earlier until they warm up."
+  ],
+  "puHot": [
+   "Power unit too hot, {t} degrees: we are cutting power. Lift off.",
+   "Engine temperatures high, {t} degrees. Switch to save."
+  ],
+  "lockF": [
+   "Front lock-up! The brake bias is too far forward.",
+   "You locked the fronts. Move the bias back."
+  ],
+  "lockR": [
+   "The rear locked! Move the brake bias forward.",
+   "Unstable rear under braking: bias forward."
+  ],
+  "wingHit": [
+   "Contact! Wing damaged {p} percent: less front downforce.",
+   "You damaged the wing, {p} percent. Expect understeer."
+  ],
+  "wingBig": [
+   "Wing badly damaged, {p} percent. Worth stopping: box for a new wing.",
+   "Serious wing damage, {p} percent. Box to change it."
+  ],
+  "wingBox": [
+   "The wing is damaged {p} percent: you lose downforce in corners. Box for a new wing.",
+   "Shall we change the wing? {p} percent damage, you lose time every lap."
+  ],
+  "rivalPit": [
+   "{rn} is in the pits fitting {c}. If we stop now we rejoin in position {p}.",
+   "{rn} pits for {c}. Stopping now would put us in position {p}."
+  ],
+  "underOk": [
+   "We are {g} seconds behind {rn}. If we stop now, new tyres beat them by about {m} seconds. Consider the undercut.",
+   "Undercut is on against {rn}: new tyres give us about {m} seconds of pace. Box when you are ready, we rejoin in position {p}.",
+   "On new tyres we are quicker than {rn}: stopping now puts us ahead with {m} seconds in hand."
+  ],
+  "overOk": [
+   "Our tyres are holding. Staying out {kl} puts us ahead of {rn} by about {m} seconds after the stop.",
+   "Overcut is possible: {rn} has stopped, we extend for {kl} and gain {m} seconds."
+  ],
+  "threatU": [
+   "{rn} is {g} seconds behind and can try the undercut: on new tyres he gains about {x} seconds a lap. Be ready to cover.",
+   "Watch {rn}, {g} seconds back: if he stops before us he can pass us. If he boxes, we cover."
+  ],
+  "coverNow": [
+   "{rn} has stopped! Box now, we still rejoin ahead of him, {g} seconds clear.",
+   "Box, box! Cover {rn}: another lap and he is past."
+  ],
+  "winOpen": [
+   "Pit window is open: between {a} and {b} laps, best in {n}. One more lap costs about {x} seconds.",
+   "The pit window is open. Ideal within {n} laps: every extra lap costs us about {x} seconds."
+  ],
+  "closing": [
+   "{rn} is closing: gaining {x} seconds a lap, now {g} seconds behind. Contact in about {nl}.",
+   "Behind us {rn} has more pace, {x} seconds a lap. He is {g} seconds back.",
+   "Watch {rn}: he gains {x} seconds a lap, gap {g} seconds."
+  ],
+  "chasing": [
+   "We are catching {rn}: {x} seconds a lap, gap {g} seconds.",
+   "Good pace, {rn} is {g} seconds ahead and we take {x} seconds a lap off him."
+  ],
+  "gapAhead": [
+   "Ahead of us {rn}, gap {g} seconds.",
+   "{rn} is {g} seconds ahead.",
+   "Gap to {rn} ahead: {g} seconds."
+  ],
+  "gapBehind": [
+   "Behind us {rn}, {g} seconds.",
+   "{rn} is {g} seconds behind.",
+   "Gap to {rn} behind: {g} seconds."
+  ],
+  "qGo": [
+   "Flying lap, {cmp} tyres up to temperature, track clear. Push!",
+   "Starting the hot lap. Tyres are ready, everything on this one.",
+   "Clear track, {cmp} tyres in the window. Give it all."
+  ],
+  "qSecUp": [
+   "Sector {n}, up {w} {rf}.",
+   "Sector {n} is good, {w} {rf}.",
+   "You are ahead in sector {n}: {w} {rf}."
+  ],
+  "qSecDn": [
+   "Sector {n}, down {w} {rf}.",
+   "Sector {n} is slower, {w} {rf}. Get it back where you can.",
+   "We are losing {w} in sector {n} {rf}."
+  ],
+  "qLap": [
+   "Time {ts}. You are P{p} provisional, {g} seconds off pole.",
+   "Lap done in {ts}. For now P{p}, {g} off pole."
+  ],
+  "qPole": [
+   "Provisional pole! {ts}, {g} seconds clear of {rn}. Brilliant.",
+   "You are P1! {ts}, {g} seconds ahead of {rn}."
+  ],
+  "qBad": [
+   "Lap deleted, you exceeded track limits.",
+   "Lap deleted for track limits. Unlucky."
+  ],
+  "qNone": [
+   "No valid time: if you do not go again we start last."
+  ],
+  "gridPole": [
+   "We start from pole position. Focus on the start.",
+   "Pole position! Front of the grid, now the start matters."
+  ],
+  "gridPos": [
+   "We start P{p}. {rn} ahead, {rb} behind.",
+   "Grid slot {p}. {rn} ahead of us, {rb} behind."
+  ],
+  "wingDone": [
+   "New wing fitted. Downforce restored, go!",
+   "Wing changed, you are good."
+  ]
+ }
+}
